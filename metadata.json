@@ -1,0 +1,6 @@
+{
+  "name": "Reto Deportivo Anual",
+  "description": "Aplicación responsiva para hacer seguimiento de tu reto deportivo anual en bici, caminata, correr y cinta.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
