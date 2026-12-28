@@ -32,9 +32,16 @@ export function HeaderNav({ activeTab, onSelectTab, onOpenAdd }: NavigationProps
           <button
             type="button"
             onClick={() => onSelectTab('dashboard')}
-            className="font-display text-lg font-semibold tracking-tight text-white whitespace-nowrap shrink-0 hover:text-sky-300 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 rounded-md"
+            className="inline-flex items-center gap-2.5 font-display text-lg font-semibold tracking-tight text-white whitespace-nowrap shrink-0 hover:text-sky-300 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 rounded-md"
           >
-            Reto Deportivo
+            <img
+              src="/pwa-192x192.png"
+              alt=""
+              width={28}
+              height={28}
+              className="w-7 h-7 rounded-lg object-cover ring-1 ring-white/15 shrink-0"
+            />
+            <span>Reto Deportivo</span>
           </button>
 
           <nav className="flex items-center gap-6" aria-label="Navegación principal">
@@ -84,9 +91,16 @@ export function HeaderNav({ activeTab, onSelectTab, onOpenAdd }: NavigationProps
         <button
           type="button"
           onClick={() => onSelectTab('dashboard')}
-          className="font-display text-lg font-semibold tracking-tight text-white whitespace-nowrap shrink-0 cursor-pointer"
+          className="inline-flex items-center gap-2 font-display text-lg font-semibold tracking-tight text-white whitespace-nowrap shrink-0 cursor-pointer"
         >
-          Reto Deportivo
+          <img
+            src="/pwa-192x192.png"
+            alt=""
+            width={28}
+            height={28}
+            className="w-7 h-7 rounded-lg object-cover ring-1 ring-white/15 shrink-0"
+          />
+          <span>Reto Deportivo</span>
         </button>
 
         <div className="flex items-center gap-2 shrink-0">
