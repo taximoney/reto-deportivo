@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import {
   ArrowRight,
+  BookOpen,
   CalendarClock,
   CheckCircle2,
   Pencil,
@@ -501,6 +502,29 @@ export function DashboardView({
           </ul>
         )}
       </section>
+
+      {/* Discreet Guides & Gear Entry Card */}
+      <button
+        type="button"
+        onClick={() => onNavigate('gear')}
+        className="w-full text-left rounded-2xl bg-[#12151C]/80 hover:bg-[#161A23] border border-white/[0.07] hover:border-white/[0.14] px-5 py-4 flex items-center justify-between gap-4 transition-colors cursor-pointer"
+      >
+        <div className="flex items-center gap-3.5 min-w-0">
+          <span className="w-10 h-10 rounded-xl bg-sky-400/10 text-sky-400 flex items-center justify-center shrink-0">
+            <BookOpen className="w-5 h-5" aria-hidden="true" />
+          </span>
+          <div className="min-w-0">
+            <p className="text-sm font-semibold text-white">Guías y equipo recomendado</p>
+            <p className="text-xs text-zinc-400 mt-0.5 truncate">
+              Consejos prácticos para cumplir tu reto y selección por deporte.
+            </p>
+          </div>
+        </div>
+        <span className="inline-flex items-center gap-1 text-xs font-medium text-sky-400 whitespace-nowrap shrink-0">
+          Ver
+          <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+        </span>
+      </button>
     </div>
   );
 }

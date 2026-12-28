@@ -92,7 +92,7 @@ export function MilestonesView({
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
             <h1 className="font-display text-2xl font-bold text-white tracking-tight">
-              Hitos mensuales
+              Objetivos por mes
             </h1>
             <p className="text-sm text-zinc-400 mt-1">
               {challenge.title} · {stats.periodLabel} ·{' '}

@@ -1,8 +1,8 @@
 import {
   CalendarRange,
   Flame,
-  History,
   LayoutDashboard,
+  ListChecks,
   Plus,
   Settings2,
   Target,
@@ -19,8 +19,8 @@ const NAV_ITEMS: { id: NavTab; label: string; mobileLabel: string; icon: typeof 
   { id: 'dashboard', label: 'Resumen', mobileLabel: 'Resumen', icon: LayoutDashboard },
   { id: 'calories', label: 'Calorías', mobileLabel: 'Calorías', icon: Flame },
   { id: 'challenges', label: 'Retos', mobileLabel: 'Retos', icon: Target },
-  { id: 'milestones', label: 'Hitos', mobileLabel: 'Hitos', icon: CalendarRange },
-  { id: 'history', label: 'Historial', mobileLabel: 'Historial', icon: History },
+  { id: 'milestones', label: 'Meses', mobileLabel: 'Meses', icon: CalendarRange },
+  { id: 'history', label: 'Sesiones', mobileLabel: 'Sesiones', icon: ListChecks },
 ];
 
 export function HeaderNav({ activeTab, onSelectTab, onOpenAdd }: NavigationProps) {

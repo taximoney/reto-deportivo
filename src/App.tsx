@@ -23,6 +23,7 @@ import { CaloriesView } from './components/CaloriesView';
 import { ChallengesView } from './components/ChallengesView';
 import { MilestonesView } from './components/MilestonesView';
 import { HistoryView } from './components/HistoryView';
+import { GearView } from './components/GearView';
 import { SettingsView } from './components/SettingsView';
 import { ActivityModal } from './components/ActivityModal';
 import { ChallengeModal } from './components/ChallengeModal';
@@ -424,6 +425,8 @@ export default function App() {
           />
         )}
 
+        {activeTab === 'gear' && <GearView onNavigate={navigateTo} />}
+
         {activeTab === 'settings' && (
           <SettingsView
             data={{ ...data, challenge: activeChallenge }}
@@ -445,6 +448,13 @@ export default function App() {
               {data.challenges.length === 1 ? 'reto' : 'retos'} · {data.activities.length}{' '}
               {data.activities.length === 1 ? 'sesión' : 'sesiones'}
             </span>
+            <button
+              type="button"
+              onClick={() => navigateTo('gear')}
+              className="text-zinc-400 hover:text-zinc-200 transition-colors cursor-pointer"
+            >
+              Guías y equipo
+            </button>
             <button
               type="button"
               onClick={() => navigateTo('settings')}

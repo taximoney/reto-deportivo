@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Download, RotateCcw, Target, Upload } from 'lucide-react';
+import { BookOpen, Download, RotateCcw, Target, Upload } from 'lucide-react';
 import type {
   AppDataState,
   ChallengeConfig,
@@ -483,6 +483,24 @@ export function SettingsView({
             </div>
           </div>
         )}
+      </section>
+
+      {/* Guides & Gear Section */}
+      <section className="rounded-2xl bg-[#12151C] border border-white/[0.08] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 className="font-display text-lg font-semibold text-white">Guías y equipo</h2>
+          <p className="text-xs text-zinc-400 mt-1">
+            Consejos breves para tu reto y el espacio preparado para añadir recomendaciones de equipo por deporte.
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => onNavigate('gear')}
+          className="inline-flex items-center justify-center gap-2 min-h-[42px] px-4 rounded-xl bg-[#1B202B] border border-white/[0.1] text-sm font-medium text-white hover:bg-[#232937] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+        >
+          <BookOpen className="w-4 h-4 text-sky-400" aria-hidden="true" />
+          Abrir guías
+        </button>
       </section>
 
       {/* Reset Section */}

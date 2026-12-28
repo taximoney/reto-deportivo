@@ -8,6 +8,7 @@ export type NavTab =
   | 'challenges'
   | 'milestones'
   | 'history'
+  | 'gear'
   | 'settings';
 
 export interface ActivityRecord {
