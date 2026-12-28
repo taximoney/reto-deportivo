@@ -59,7 +59,11 @@ export function MilestonesView({
     setEditValue(
       isKcal
         ? String(Math.round(item.targetKm))
-        : formatNumber(item.targetKm, item.targetKm % 1 === 0 ? 0 : 1).replace(/\./g, '')
+        : new Intl.NumberFormat('es-ES', {
+            minimumFractionDigits: 0,
+            maximumFractionDigits: 2,
+            useGrouping: false,
+          }).format(Math.round(item.targetKm * 100) / 100)
     );
     setEditError(null);
   };
@@ -77,7 +81,7 @@ export function MilestonesView({
       setEditError('Valor inválido');
       return;
     }
-    onUpdateMonthTarget(monthKey, isKcal ? Math.round(val) : Math.round(val * 10) / 10);
+    onUpdateMonthTarget(monthKey, isKcal ? Math.round(val) : Math.round(val * 100) / 100);
     cancelEdit();
   };
 

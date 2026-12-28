@@ -142,7 +142,7 @@ export function SettingsView({
       data.challenge.metric
     );
     const cleanTitle = title.trim();
-    const roundedTarget = isKcal ? Math.round(targetValue) : Math.round(targetValue * 10) / 10;
+    const roundedTarget = isKcal ? Math.round(targetValue) : Math.round(targetValue * 100) / 100;
     const nextTitle =
       !cleanTitle || cleanTitle === previousAuto
         ? getDefaultTitle(roundedTarget, startDate, endDate, metric)

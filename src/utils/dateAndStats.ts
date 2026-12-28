@@ -179,7 +179,11 @@ export function formatMetricNumber(value: number, metric: ChallengeMetric): stri
       maximumFractionDigits: 0,
     }).format(Math.round(value));
   }
-  return formatNumber(value, Math.abs(value - Math.round(value)) < 0.05 ? 0 : 1);
+  const rounded = Math.round(value * 100) / 100;
+  return new Intl.NumberFormat('es-ES', {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2,
+  }).format(Math.abs(rounded) < 1e-9 ? 0 : rounded);
 }
 
 export function formatMetricCompact(value: number, metric: ChallengeMetric): string {
@@ -211,11 +215,12 @@ export function formatKm(value: number, decimals = 1): string {
 }
 
 export function formatKmCompact(value: number): string {
-  if (value === 0) return '0 km';
-  if (Math.abs(value - Math.round(value)) < 0.05) {
-    return `${new Intl.NumberFormat('es-ES', { maximumFractionDigits: 0 }).format(Math.round(value))} km`;
-  }
-  return `${formatNumber(value, 1)} km`;
+  const rounded = Math.round(value * 100) / 100;
+  if (Math.abs(rounded) < 1e-9) return '0 km';
+  return `${new Intl.NumberFormat('es-ES', {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2,
+  }).format(rounded)} km`;
 }
 
 export function formatDateShort(dateStr: string): string {
@@ -231,8 +236,21 @@ export function formatDateCompact(dateStr: string): string {
 }
 
 export function parseKmInput(raw: string): number {
-  const normalized = raw.trim().replace(/\s+/g, '').replace(',', '.');
-  const val = Number(normalized);
+  let cleaned = raw.trim().replace(/\s+/g, '');
+  if (!cleaned) return NaN;
+  const lastComma = cleaned.lastIndexOf(',');
+  const lastDot = cleaned.lastIndexOf('.');
+  if (lastComma !== -1 && lastDot !== -1) {
+    // Whichever separator appears last is the decimal separator
+    if (lastComma > lastDot) {
+      cleaned = cleaned.replace(/\./g, '').replace(',', '.');
+    } else {
+      cleaned = cleaned.replace(/,/g, '');
+    }
+  } else if (lastComma !== -1) {
+    cleaned = cleaned.replace(',', '.');
+  }
+  const val = Number(cleaned);
   if (!Number.isFinite(val)) return NaN;
   return val;
 }
@@ -765,7 +783,7 @@ export function getDefaultTitle(
   const formattedTarget =
     metric === 'kcal'
       ? new Intl.NumberFormat('es-ES', { maximumFractionDigits: 0 }).format(Math.round(targetValue))
-      : new Intl.NumberFormat('es-ES', { maximumFractionDigits: 1, useGrouping: false }).format(targetValue);
+      : new Intl.NumberFormat('es-ES', { maximumFractionDigits: 2, useGrouping: false }).format(targetValue);
   const s = parseISODate(startDate);
   const e = parseISODate(endDate);
   if (s && e && isFullCalendarYear(startDate, endDate)) {

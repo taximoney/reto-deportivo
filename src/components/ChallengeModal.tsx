@@ -140,7 +140,7 @@ export function ChallengeModal({
       return;
     }
 
-    const cleanVal = metric === 'kcal' ? Math.round(val) : Math.round(val * 10) / 10;
+    const cleanVal = metric === 'kcal' ? Math.round(val) : Math.round(val * 100) / 100;
     const cleanTitle = title.trim() || getDefaultTitle(cleanVal, startDate, endDate, metric);
 
     onSave({
